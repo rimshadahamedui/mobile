@@ -17,6 +17,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import GradientCard, { Card } from '../components/Card';
 import ActionSheet from '../components/ActionSheet';
+import ScreenHeader from '../components/ScreenHeader';
 import DateField from '../components/DateField';
 import { api } from '../api/client';
 import { useTheme } from '../theme/ThemeContext';
@@ -108,19 +109,12 @@ export default function BudgetScreen({ navigation }) {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
+      <ScreenHeader
+        navigation={navigation}
+        title="Income"
+        subtitle={`${getMonthName(month)} ${year}`}
+      />
       <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-        <View style={styles.pageHeader}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-            <Ionicons name="chevron-back" size={24} color={colors.text} />
-          </TouchableOpacity>
-          <View style={styles.pageHeaderText}>
-            <Text style={[styles.title, { color: colors.text }]}>Income</Text>
-            <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
-              {getMonthName(month)} {year}
-            </Text>
-          </View>
-        </View>
-
         <GradientCard style={styles.incomeHero}>
           <Text style={styles.incomeHeroLabel}>Total this month</Text>
           <Text style={styles.incomeHeroAmount}>{formatCurrency(totalIncome)}</Text>
@@ -269,16 +263,6 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   scroll: { padding: spacing.md, paddingBottom: spacing.xl },
-  pageHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  backBtn: { padding: 4, marginLeft: -4 },
-  pageHeaderText: { flex: 1 },
-  title: { fontSize: 26, fontWeight: '800' },
-  subtitle: { fontSize: 14, marginTop: 2 },
   incomeHero: { marginBottom: spacing.md },
   incomeHeroLabel: { fontSize: 14, color: 'rgba(255,255,255,0.8)' },
   incomeHeroAmount: { fontSize: 36, fontWeight: '800', color: '#fff', marginTop: 4 },

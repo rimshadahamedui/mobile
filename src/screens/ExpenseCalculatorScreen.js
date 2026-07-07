@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Card } from '../components/Card';
+import ScreenHeader from '../components/ScreenHeader';
 import { useTheme } from '../theme/ThemeContext';
 import { spacing, radius } from '../theme/colors';
 import { formatCurrency } from '../utils/format';
@@ -43,14 +44,8 @@ export default function ExpenseCalculatorScreen({ navigation, route }) {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
+      <ScreenHeader navigation={navigation} title="Calculator" />
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <View style={styles.pageHeader}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-            <Ionicons name="chevron-back" size={24} color={colors.text} />
-          </TouchableOpacity>
-          <Text style={[styles.title, { color: colors.text }]}>Calculator</Text>
-        </View>
-
         <LinearGradient
           colors={[colors.gradientStart, colors.gradientEnd]}
           style={styles.inputCard}
@@ -158,14 +153,6 @@ export default function ExpenseCalculatorScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   scroll: { padding: spacing.md, paddingBottom: spacing.xl },
-  pageHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  backBtn: { padding: 4, marginLeft: -4 },
-  title: { fontSize: 26, fontWeight: '800' },
   inputCard: { borderRadius: radius.lg, padding: spacing.lg, alignItems: 'center', marginBottom: spacing.md },
   inputLabel: { color: 'rgba(255,255,255,0.8)', fontSize: 14 },
   input: { fontSize: 42, fontWeight: '800', color: '#fff', textAlign: 'center', width: '100%', marginTop: spacing.sm },

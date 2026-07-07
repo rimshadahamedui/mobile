@@ -37,9 +37,7 @@ function ActivityStack() {
       <Stack.Screen
         name="AddExpense"
         component={AddExpenseScreen}
-        options={({ route }) => ({
-          title: route.params?.expense ? 'Edit Expense' : 'Record',
-        })}
+        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   );
@@ -65,9 +63,7 @@ function HomeStack() {
       <Stack.Screen
         name="AddExpense"
         component={AddExpenseScreen}
-        options={({ route }) => ({
-          title: route.params?.expense ? 'Edit Expense' : 'Record',
-        })}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name="Budget"

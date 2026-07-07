@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import CategoryChip from '../components/CategoryChip';
+import ScreenHeader from '../components/ScreenHeader';
 import DateField from '../components/DateField';
 import BorrowLendTab from '../components/BorrowLendTab';
 import { api } from '../api/client';
@@ -273,7 +274,11 @@ export default function AddExpenseScreen({ navigation, route }) {
   const [activeTab, setActiveTab] = useState(route.params?.tab === 'borrow' ? 'borrow' : 'expense');
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['bottom']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
+      <ScreenHeader
+        navigation={navigation}
+        title={isEditing ? 'Edit Expense' : 'Record'}
+      />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {!isEditing && (
           <View style={[styles.tabRow, { borderBottomColor: colors.border }]}>
